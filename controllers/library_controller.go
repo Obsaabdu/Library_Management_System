@@ -22,6 +22,7 @@ func Start(service services.LibraryManager) {
 		fmt.Println("4. Return Book")
 		fmt.Println("5. List Available Books")
 		fmt.Println("6. List Borrowed Books by Member")
+		fmt.Println("7. Add Member")
 		fmt.Println("0. Exit")
 		fmt.Print("Enter your choice: ")
 
@@ -41,6 +42,8 @@ func Start(service services.LibraryManager) {
 			listAvailableBooksHandler(service)
 		case "6":
 			listBorrowedBooksHandler(service, scanner)
+		case "7":
+			addMemberHandler(service, scanner)
 		case "0":
 			fmt.Println("Exiting...")
 			return
@@ -63,7 +66,8 @@ func addBookHandler(service services.LibraryManager, scanner *bufio.Scanner) {
 	book := models.Book{
 		Title:  title,
 		Author: author,
-		Status: "Available",
+		Status: models.StatusAvailable,
+		BorrowedBy: 0,
 	}
 
 	service.AddBook(book)
@@ -173,5 +177,25 @@ func listBorrowedBooksHandler(service services.LibraryManager, scanner *bufio.Sc
 	for _, book := range books {
 		fmt.Printf("ID: %d | Title: %s | Author: %s\n", book.ID, book.Title, book.Author)
 	}
+	time.Sleep(2 * time.Second)
+}
+
+func addMemberHandler(service services.LibraryManager, scanner *bufio.Scanner) {
+	fmt.Print("Enter member name: ")
+	scanner.Scan()
+	name := scanner.Text()
+
+	if name == "" {
+		fmt.Println("Member name cannot empty.")
+		return
+	}
+
+	member := models.Member{
+		Name: name,
+		BorrowedBooks: []models.Book{},
+	}
+
+	service.AddMember(member)
+	fmt.Println("Member added successfully.")
 	time.Sleep(2 * time.Second)
 }
