@@ -1,102 +1,87 @@
-# 📚 Library Management System Documentation
 
-## 🎯 Objective
-A simple **console-based Library Management System** built with Go. This project demonstrates:
-- Structs
-- Interfaces
-- Methods
-- Maps & Slices
-- Console interaction
+# Library Management System Documentation
 
----
+## Overview
 
-## 📁 Folder Structure
+This document provides detailed information about the structure, components, and usage of the Library Management System.
+
+## Modules
+
+### models/
+
+- **Book**: Represents a book with fields for ID, Title, Author, and Status.
+- **Member**: Represents a library member with fields for ID, Name, and a list of borrowed books.
+
+### services/
+
+- **Library**: Core struct that manages books and members using maps. Handles all business logic for adding/removing books and members, borrowing/returning books, and listing available/borrowed books.
+- **LibraryManager (interface)**: Defines the contract for library operations.
+
+### controllers/
+
+- Handles user input and output for the command-line interface. Calls service methods to perform actions.
+
+## Key Operations
+
+### Adding a Book
+
+- Prompts for book details.
+- Calls `AddBook` in the service layer.
+
+### Removing a Book
+
+- Prompts for book ID.
+- Calls `RemoveBook` in the service layer.
+
+### Borrowing a Book
+
+- Prompts for book ID and member ID.
+- Calls `BorrowBook` in the service layer.
+- Updates book status and member's borrowed list.
+
+### Returning a Book
+
+- Prompts for book ID and member ID.
+- Calls `ReturnBook` in the service layer.
+- Updates book status and member's borrowed list.
+
+### Listing Books and Members
+
+- `ListAvailableBooks`: Shows all books with status 'available'.
+- `ListBorrowedBooksByMember`: Shows all books borrowed by a specific member.
+- `ListMembers`: Shows all registered members.
+
+## Data Flow
+
+1. **User Input**: CLI prompts user for actions.
+2. **Controller**: Parses input and calls the appropriate service method.
+3. **Service**: Updates models and returns results.
+4. **Output**: Controller displays results to the user.
+
+## Error Handling
+
+- Invalid IDs, unavailable books, and other errors are handled with user-friendly messages.
+
+## Extending the System
+
+- Add new fields to `Book` or `Member` in `models/` as needed.
+- Implement new features in `services/` and expose them via `controllers/`.
+
+## Example Usage
+
 ```
-library_management/
-├── main.go
-├── go.mod
-├── controllers/
-│   └── library_controller.go
-├── models/
-│   ├── book.go
-│   └── member.go
-├── services/
-│   └── library_service.go
-└── docs/
-    └── documentation.md
-```
-
----
-
-## 📦 Components Overview
-
-### 🔹 `models/`
-- `book.go`: Contains the `Book` struct with fields `ID`, `Title`, `Author`, and `Status`.
-- `member.go`: Contains the `Member` struct with fields `ID`, `Name`, and `BorrowedBooks`.
-
-### 🔹 `services/`
-- `library_service.go`: Defines the `LibraryManager` interface and `Library` struct which stores books and members in maps.
-- Implements business logic: adding, removing, borrowing, returning, and listing books.
-
-### 🔹 `controllers/`
-- `library_controller.go`: Handles all console input/output.
-- Maps menu choices to service methods.
-
-### 🔹 `main.go`
-- Entry point. Initializes the library and starts the controller.
-
----
-
-## 📋 Features
-
-| Feature | Description |
-|--------|-------------|
-| Add Book | Adds a book to the library |
-| Remove Book | Removes a book by ID |
-| Borrow Book | Marks a book as borrowed by a member |
-| Return Book | Returns a borrowed book |
-| List Available Books | Shows all available books |
-| List Borrowed Books | Shows all books borrowed by a specific member |
-
----
-
-## 🧪 Example Console Interaction
-```
-Library Management System
+Welcome to the Library Management System
 1. Add Book
 2. Remove Book
-3. Borrow Book
-4. Return Book
-5. List Available Books
-6. List Borrowed Books by Member
-0. Exit
-Enter your choice: 1
-Enter book title: The Go Programming Language
-Enter book author: Alan A. A. Donovan
-Book added successfully!
+3. Add Member
+4. Remove Member
+5. Borrow Book
+6. Return Book
+7. List Available Books
+8. List Members
+9. Exit
 ```
 
----
+## License
 
-## 🚨 Error Handling
-- Prevents borrowing unavailable books
-- Prevents returning unborrowed books
-- Handles invalid IDs gracefully
-
----
-
-## ✅ Evaluation Criteria
-- Correct struct/interface usage
-- Functionality as per requirements
-- Proper error handling
-- Clean and maintainable code
-- Documentation (this file!)
-
----
-
-## 👨‍💻 Author
-Made with ☕ and Go by a curious developer.
-
----
-
-Happy coding! 💻✨
+MIT

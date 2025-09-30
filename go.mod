@@ -1,3 +1,3 @@
-module library_management
+module library_management_system
 
-go 1.24.6
+go 1.25.0

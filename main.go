@@ -1,14 +1,11 @@
-// main.go is the entry point for the Library Management System application.
 package main
 
-// Imports controllers and services packages and starts the application.
 import (
-	"library_management/controllers"
-	"library_management/services"
+	"library_management_system/controllers"
+	"library_management_system/services"
 )
 
-// main initializes the library and starts the CLI.
 func main() {
 	library := services.NewLibrary()
-	controllers.Start(library)
+	controllers.StartController(library)
 }
